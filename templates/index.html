@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+        }
+
+        form {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 20px auto;
+            padding: 12px;
+            background: #334155;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        .percentage {
+            text-align: center;
+            font-size: 35px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #166534;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .missing {
+            background: #991b1b;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 12px;
+            background: #991b1b;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p class="subtitle">
+        Analyze your resume and discover your technical skills.
+    </p>
+
+
+    <form action="/upload"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               accept=".pdf,application/pdf"
+               required>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    {% if results %}
+
+        <div class="result">
+
+            <h2>Analysis Results</h2>
+
+            <p>
+                <strong>File:</strong> {{ filename }}
+            </p>
+
+            <div class="percentage">
+                {{ results.percentage }}%
+            </div>
+
+            <p style="text-align:center;">
+                Skills Match Percentage
+            </p>
+
+
+            <h3>
+                Found Skills ({{ results.found_skills|length }})
+            </h3>
+
+            <div class="skills">
+
+                {% for skill in results.found_skills %}
+
+                    <span class="skill">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+                {% if not results.found_skills %}
+
+                    <p>No skills detected.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <h3>
+                Missing Skills ({{ results.missing_skills|length }})
+            </h3>
+
+            <div class="skills">
+
+                {% for skill in results.missing_skills %}
+
+                    <span class="skill missing">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <footer>
+
+        AI Resume Analyzer | Python + Flask
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
